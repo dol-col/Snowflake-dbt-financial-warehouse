@@ -1,0 +1,19 @@
+# Local development / CI uses DuckDB (no cloud account needed).
+# Production target is Snowflake; credentials come from environment variables.
+financial_warehouse:
+  target: "{{ env_var('DBT_TARGET', 'duckdb') }}"
+  outputs:
+    duckdb:
+      type: duckdb
+      path: target/warehouse.duckdb
+      threads: 4
+    snowflake:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: TRANSFORMER
+      warehouse: TRANSFORM_WH
+      database: FIN_WAREHOUSE
+      schema: ANALYTICS
+      threads: 8

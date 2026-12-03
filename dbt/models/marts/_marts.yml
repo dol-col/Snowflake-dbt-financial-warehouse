@@ -1,0 +1,19 @@
+version: 2
+models:
+  - name: dim_entity
+    columns:
+      - {name: entity_key, tests: [unique, not_null]}
+  - name: dim_vendor
+    columns:
+      - {name: vendor_key, tests: [unique, not_null]}
+  - name: fct_invoices
+    columns:
+      - {name: invoice_id, tests: [unique, not_null]}
+      - name: entity_key
+        tests: [{relationships: {to: ref('dim_entity'), field: entity_key}}]
+      - name: match_status
+        tests: [{accepted_values: {values: ['MATCHED','MISSING_RECEIPT','PRICE_VARIANCE','OVER_INVOICED_VS_RECEIPT']}}]
+  - name: fct_claims
+    columns:
+      - {name: claim_id, tests: [unique, not_null]}
+      - {name: paid_amount, tests: [non_negative]}

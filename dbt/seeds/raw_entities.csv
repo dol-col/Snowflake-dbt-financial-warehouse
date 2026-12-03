@@ -1,0 +1,9 @@
+entity_id,entity_name,region,funding_source
+E01,Regional Coalition A,North,State
+E02,Regional Coalition B,North,Federal
+E03,Regional Coalition C,Central,State
+E04,Regional Coalition D,Central,Federal
+E05,Regional Coalition E,South,State
+E06,Regional Coalition F,South,Federal
+E07,Regional Coalition G,Panhandle,State
+E08,Regional Coalition H,Panhandle,Federal

@@ -1,0 +1,21 @@
+// Core measures for the Power BI semantic model (import from FIN_WAREHOUSE.MARTS).
+// Relationships: fct_invoices[entity_key]->dim_entity, fct_invoices[vendor_key]->dim_vendor,
+//                fct_invoices[invoice_date]->dim_date[date_day], fct_claims[service_date]->dim_date[date_day]
+
+Total Invoiced = SUM ( fct_invoices[invoice_amount] )
+Total Paid = SUM ( fct_invoices[paid_amount] )
+Outstanding = [Total Invoiced] - [Total Paid]
+Exception Invoices = CALCULATE ( COUNTROWS ( fct_invoices ), fct_invoices[match_status] <> "MATCHED" )
+Exception Rate = DIVIDE ( [Exception Invoices], COUNTROWS ( fct_invoices ) )
+Exception Dollars = CALCULATE ( [Total Invoiced], fct_invoices[match_status] <> "MATCHED" )
+
+Claims Billed = SUM ( fct_claims[billed_amount] )
+Claims Paid = SUM ( fct_claims[paid_amount] )
+Claim Count = COUNTROWS ( fct_claims )
+Denial Rate = DIVIDE ( CALCULATE ( [Claim Count], fct_claims[claim_status] = "DENIED" ), [Claim Count] )
+Claims Paid MoM % =
+VAR Prev = CALCULATE ( [Claims Paid], DATEADD ( dim_date[date_day], -1, MONTH ) )
+RETURN DIVIDE ( [Claims Paid] - Prev, Prev )
+
+// Row-level security role "Entity Viewer": filter on dim_entity
+// [entity_id] = LOOKUPVALUE ( entity_access[entity_id], entity_access[user_email], USERPRINCIPALNAME () )

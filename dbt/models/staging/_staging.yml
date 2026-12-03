@@ -1,0 +1,44 @@
+version: 2
+models:
+  - name: stg_entities
+    columns:
+      - {name: entity_id, tests: [unique, not_null]}
+  - name: stg_vendors
+    columns:
+      - {name: vendor_id, tests: [unique, not_null]}
+  - name: stg_purchase_orders
+    columns:
+      - {name: po_id, tests: [unique, not_null]}
+      - name: entity_id
+        tests: [{relationships: {to: ref('stg_entities'), field: entity_id}}]
+      - name: vendor_id
+        tests: [{relationships: {to: ref('stg_vendors'), field: vendor_id}}]
+      - {name: po_amount, tests: [non_negative]}
+  - name: stg_receipts
+    columns:
+      - {name: receipt_id, tests: [unique, not_null]}
+      - name: po_id
+        tests: [{relationships: {to: ref('stg_purchase_orders'), field: po_id}}]
+  - name: stg_invoices
+    description: Deduplicated to the latest version per invoice_id.
+    columns:
+      - {name: invoice_id, tests: [unique, not_null]}
+      - {name: invoice_amount, tests: [non_negative]}
+      - {name: invoice_date, tests: [not_in_future]}
+  - name: stg_payments
+    columns:
+      - {name: payment_id, tests: [unique, not_null]}
+      - name: invoice_id
+        tests: [{relationships: {to: ref('stg_invoices'), field: invoice_id}}]
+  - name: stg_claims
+    columns:
+      - {name: claim_id, tests: [unique, not_null]}
+      - name: claim_status
+        tests: [{accepted_values: {values: ['PAID', 'PENDING', 'DENIED', 'ADJUSTED']}}]
+      - name: entity_id
+        description: Contains a few orphan keys by design; surfaced in dq_orphan_claims.
+        tests:
+          - relationships:
+              to: ref('stg_entities')
+              field: entity_id
+              config: {severity: warn}

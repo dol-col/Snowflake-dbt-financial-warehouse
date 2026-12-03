@@ -1,0 +1,41 @@
+vendor_id,vendor_name,vendor_category,payment_terms_days,is_active
+V001,Vendor 001 LLC,Software,15,True
+V002,Vendor 002 LLC,Facilities,45,True
+V003,Vendor 003 LLC,Facilities,45,True
+V004,Vendor 004 LLC,Consulting,30,True
+V005,Vendor 005 LLC,Consulting,15,True
+V006,Vendor 006 LLC,Training,45,True
+V007,Vendor 007 LLC,Software,30,True
+V008,Vendor 008 LLC,Facilities,45,True
+V009,Vendor 009 LLC,Clinical Supplies,45,True
+V010,Vendor 010 LLC,Software,45,True
+V011,Vendor 011 LLC,Consulting,45,True
+V012,Vendor 012 LLC,Training,15,True
+V013,Vendor 013 LLC,Facilities,30,True
+V014,Vendor 014 LLC,Facilities,30,True
+V015,Vendor 015 LLC,Facilities,30,True
+V016,Vendor 016 LLC,Facilities,15,True
+V017,Vendor 017 LLC,Consulting,30,True
+V018,Vendor 018 LLC,Software,15,True
+V019,Vendor 019 LLC,Training,45,True
+V020,Vendor 020 LLC,Consulting,45,True
+V021,Vendor 021 LLC,Consulting,45,True
+V022,Vendor 022 LLC,Clinical Supplies,45,True
+V023,Vendor 023 LLC,Software,30,True
+V024,Vendor 024 LLC,Training,45,True
+V025,Vendor 025 LLC,Facilities,30,True
+V026,Vendor 026 LLC,Facilities,15,True
+V027,Vendor 027 LLC,Consulting,45,True
+V028,Vendor 028 LLC,Training,30,True
+V029,Vendor 029 LLC,Consulting,15,True
+V030,Vendor 030 LLC,Consulting,30,True
+V031,Vendor 031 LLC,Consulting,45,True
+V032,Vendor 032 LLC,Clinical Supplies,15,True
+V033,Vendor 033 LLC,Software,30,True
+V034,Vendor 034 LLC,Consulting,15,True
+V035,Vendor 035 LLC,Training,45,True
+V036,Vendor 036 LLC,Software,30,True
+V037,Vendor 037 LLC,Training,15,True
+V038,Vendor 038 LLC,Training,15,True
+V039,Vendor 039 LLC,Clinical Supplies,30,True
+V040,Vendor 040 LLC,Facilities,45,True

@@ -1,0 +1,14 @@
+version: 2
+# In this PoC the raw layer is loaded by `dbt seed` into schema RAW.
+# In Snowflake production, the same tables are populated by COPY INTO (see snowflake/02_ingest.sql).
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: raw_entities
+      - name: raw_vendors
+      - name: raw_purchase_orders
+      - name: raw_receipts
+      - name: raw_invoices
+      - name: raw_payments
+      - name: raw_claims
